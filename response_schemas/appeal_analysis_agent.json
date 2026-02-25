@@ -1,0 +1,101 @@
+{
+  "agent_name": "Appeal Analysis Agent",
+  "agent_id": "699f36fdd19ec1f1c4d3e840",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "post_id": {
+      "type": "string",
+      "description": "Identifier for the appealed post"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Appeal recommendation: uphold, overturn, or modify",
+      "enum": ["uphold", "overturn", "modify"]
+    },
+    "original_decision_summary": {
+      "type": "string",
+      "description": "Summary of the original moderation decision"
+    },
+    "re_analysis": {
+      "type": "object",
+      "description": "Fresh re-analysis of the content",
+      "properties": {
+        "primary_violation": { "type": "string" },
+        "confidence_score": { "type": "number" },
+        "context_factors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["primary_violation", "confidence_score", "context_factors"]
+    },
+    "ambiguities": {
+      "type": "array",
+      "description": "Identified ambiguities or edge cases",
+      "items": { "type": "string" }
+    },
+    "reasoning_chain": {
+      "type": "array",
+      "description": "Step-by-step reasoning for the recommendation",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": { "type": "number" },
+          "description": { "type": "string" }
+        },
+        "required": ["step", "description"]
+      }
+    },
+    "supporting_factors": {
+      "type": "array",
+      "description": "Factors supporting the original decision",
+      "items": { "type": "string" }
+    },
+    "challenging_factors": {
+      "type": "array",
+      "description": "Factors challenging the original decision",
+      "items": { "type": "string" }
+    },
+    "justification": {
+      "type": "string",
+      "description": "Overall justification for the recommendation"
+    }
+  },
+  "example_response": {
+    "post_id": "post-12345",
+    "recommendation": "modify",
+    "original_decision_summary": "Post was removed for hate speech with confidence score of 72",
+    "re_analysis": {
+      "primary_violation": "hate_speech",
+      "confidence_score": 45,
+      "context_factors": [
+        "Post uses strong language but appears to be quoting a historical document",
+        "Author has no prior violations",
+        "Content is part of an educational discussion thread"
+      ]
+    },
+    "ambiguities": [
+      "Language could be interpreted as derogatory out of context but is part of a direct quote",
+      "The educational intent reduces the severity of the violation"
+    ],
+    "reasoning_chain": [
+      { "step": 1, "description": "Reviewed original decision: removed for hate speech at 72% confidence" },
+      { "step": 2, "description": "Re-analyzed content independently - identified educational context" },
+      { "step": 3, "description": "Noted the language is a direct quote from a historical source" },
+      { "step": 4, "description": "Lowered confidence to 45% due to contextual factors" },
+      { "step": 5, "description": "Recommending modification from remove to flag with content warning" }
+    ],
+    "supporting_factors": [
+      "The language used is objectively offensive when viewed in isolation",
+      "Platform policy does flag such language regardless of context"
+    ],
+    "challenging_factors": [
+      "Content is a direct historical quote used in an educational discussion",
+      "Author has clean moderation history",
+      "Multiple community members confirmed the educational context"
+    ],
+    "justification": "While the language is objectively problematic, the educational context and direct quotation significantly reduce the severity. Recommending modification to a flag with content warning rather than full removal."
+  }
+}

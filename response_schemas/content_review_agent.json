@@ -1,0 +1,88 @@
+{
+  "agent_name": "Content Review Agent",
+  "agent_id": "699f36fcf13aaac966413dd0",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "post_id": {
+      "type": "string",
+      "description": "Identifier for the reviewed post"
+    },
+    "decision": {
+      "type": "string",
+      "description": "Moderation decision: approve, flag, or remove",
+      "enum": ["approve", "flag", "remove"]
+    },
+    "primary_violation": {
+      "type": "string",
+      "description": "Primary violation category detected, or none"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "Overall confidence score 0-100"
+    },
+    "category_scores": {
+      "type": "object",
+      "description": "Confidence scores per violation category",
+      "properties": {
+        "hate_speech": { "type": "number" },
+        "spam": { "type": "number" },
+        "nsfw": { "type": "number" },
+        "violence": { "type": "number" },
+        "misinformation": { "type": "number" },
+        "copyright": { "type": "number" },
+        "self_harm": { "type": "number" }
+      },
+      "required": ["hate_speech", "spam", "nsfw", "violence", "misinformation", "copyright", "self_harm"]
+    },
+    "reasoning_chain": {
+      "type": "array",
+      "description": "Step-by-step reasoning for the decision",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": { "type": "number" },
+          "description": { "type": "string" }
+        },
+        "required": ["step", "description"]
+      }
+    },
+    "needs_escalation": {
+      "type": "boolean",
+      "description": "Whether this case should be escalated to human review"
+    },
+    "escalation_reason": {
+      "type": "string",
+      "description": "Reason for escalation if applicable"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief summary of the moderation decision"
+    }
+  },
+  "example_response": {
+    "post_id": "post-12345",
+    "decision": "flag",
+    "primary_violation": "hate_speech",
+    "confidence_score": 72,
+    "category_scores": {
+      "hate_speech": 72,
+      "spam": 5,
+      "nsfw": 10,
+      "violence": 15,
+      "misinformation": 8,
+      "copyright": 0,
+      "self_harm": 3
+    },
+    "reasoning_chain": [
+      { "step": 1, "description": "Analyzed post content for hate speech indicators" },
+      { "step": 2, "description": "Detected potentially derogatory language targeting a group" },
+      { "step": 3, "description": "Assessed context and intent - ambiguous tone" },
+      { "step": 4, "description": "Confidence in moderate range - flagging for review" }
+    ],
+    "needs_escalation": true,
+    "escalation_reason": "Confidence score (72) is in the ambiguous range (50-85), requiring human review",
+    "summary": "Post flagged for potential hate speech with moderate confidence. Escalated for human review due to ambiguous context."
+  }
+}

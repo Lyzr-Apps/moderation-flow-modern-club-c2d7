@@ -1,0 +1,56 @@
+{
+  "agent_name": "Content Review Agent",
+  "agent_id": "699f36fcf13aaac966413dd0",
+  "description": "Analyzes user-generated posts against all 7 policy categories (hate speech, spam, NSFW, violence, misinformation, copyright, self-harm). Classifies violation type, assigns confidence score (0\u2013100), renders decision (approve/flag/remove), and provides step-by-step reasoning chain explaining why the decision was made. Escalates low-confidence cases automatically.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "post_id": "string",
+    "decision": "string",
+    "primary_violation": "string",
+    "confidence_score": "number",
+    "category_scores": {
+      "hate_speech": "number",
+      "spam": "number",
+      "nsfw": "number",
+      "violence": "number",
+      "misinformation": "number",
+      "copyright": "number",
+      "self_harm": "number"
+    },
+    "reasoning_chain": [
+      {
+        "step": "number",
+        "description": "string"
+      }
+    ],
+    "needs_escalation": "boolean",
+    "escalation_reason": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "post_id": "Identifier for the reviewed post",
+    "decision": "Moderation decision: approve, flag, or remove",
+    "primary_violation": "Primary violation category detected, or none",
+    "confidence_score": 0,
+    "category_scores": {
+      "hate_speech": 0,
+      "spam": 0,
+      "nsfw": 0,
+      "violence": 0,
+      "misinformation": 0,
+      "copyright": 0,
+      "self_harm": 0
+    },
+    "reasoning_chain": [
+      {
+        "step": 0,
+        "description": "sample string"
+      }
+    ],
+    "needs_escalation": false,
+    "escalation_reason": "Reason for escalation if applicable",
+    "summary": "Brief summary of the moderation decision"
+  }
+}

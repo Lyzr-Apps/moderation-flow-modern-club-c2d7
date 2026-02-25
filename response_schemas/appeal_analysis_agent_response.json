@@ -1,0 +1,64 @@
+{
+  "agent_name": "Appeal Analysis Agent",
+  "agent_id": "699f36fdd19ec1f1c4d3e840",
+  "description": "Re-evaluates flagged or removed posts when users contest decisions. Summarizes the original automated decision logic, re-analyzes the content with fresh reasoning, identifies ambiguities or edge-case nuances, and presents a structured recommendation (uphold/overturn/modify) with justification for the human reviewer.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "post_id": "string",
+    "recommendation": "string",
+    "original_decision_summary": "string",
+    "re_analysis": {
+      "primary_violation": "string",
+      "confidence_score": "number",
+      "context_factors": [
+        "string"
+      ]
+    },
+    "ambiguities": [
+      "string"
+    ],
+    "reasoning_chain": [
+      {
+        "step": "number",
+        "description": "string"
+      }
+    ],
+    "supporting_factors": [
+      "string"
+    ],
+    "challenging_factors": [
+      "string"
+    ],
+    "justification": "string"
+  },
+  "example_response": {
+    "post_id": "Identifier for the appealed post",
+    "recommendation": "Appeal recommendation: uphold, overturn, or modify",
+    "original_decision_summary": "Summary of the original moderation decision",
+    "re_analysis": {
+      "primary_violation": "sample string",
+      "confidence_score": 0,
+      "context_factors": [
+        "sample string"
+      ]
+    },
+    "ambiguities": [
+      "sample string"
+    ],
+    "reasoning_chain": [
+      {
+        "step": 0,
+        "description": "sample string"
+      }
+    ],
+    "supporting_factors": [
+      "sample string"
+    ],
+    "challenging_factors": [
+      "sample string"
+    ],
+    "justification": "Overall justification for the recommendation"
+  }
+}

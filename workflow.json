@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Post / Appeal",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "content_review_agent",
+      "type": "Agent",
+      "label": "Content Review Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f36fcf13aaac966413dd0",
+      "agent_name": "Content Review Agent",
+      "description": "Analyzes user-generated posts against all 7 policy categories (hate speech, spam, NSFW, violence, misinformation, copyright, self-harm). Classifies violation type, assigns confidence score (0-100), renders decision (approve/flag/remove), and provides step-by-step reasoning chain explaining why the decision was made. Escalates low-confidence cases automatically.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "id": "appeal_analysis_agent",
+      "type": "Agent",
+      "label": "Appeal Analysis Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f36fdd19ec1f1c4d3e840",
+      "agent_name": "Appeal Analysis Agent",
+      "description": "Re-evaluates flagged or removed posts when users contest decisions. Summarizes the original automated decision logic, re-analyzes the content with fresh reasoning, identifies ambiguities or edge-case nuances, and presents a structured recommendation (uphold/overturn/modify) with justification for the human reviewer.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Moderation Decision",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "content_review_agent"
+    },
+    {
+      "source": "content_review_agent",
+      "target": "appeal_analysis_agent"
+    },
+    {
+      "source": "appeal_analysis_agent",
+      "target": "output_node"
+    }
+  ]
+}
